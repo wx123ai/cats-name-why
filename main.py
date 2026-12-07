@@ -36,6 +36,11 @@ def main() -> int:
     if out_path.read_bytes() != data:
         print("written entry.txt does not match the text", file=sys.stderr)
         return 1
+    # Read-back: the stored text must still name the cat and stay one line.
+    stored = out_path.read_text(encoding="utf-8")
+    if not stored.startswith("My cat is called") or "\n" in stored:
+        print("written entry lost its content", file=sys.stderr)
+        return 1
     print(f"wrote {out_path} ({len(TEXT)} characters)")
     return 0
 
